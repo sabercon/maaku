@@ -1,10 +1,3 @@
-//
-//  MaakuUITestsLaunchTests.swift
-//  MaakuUITests
-//
-//  Created by SaberCon on 2025-09-20.
-//
-
 import XCTest
 
 final class MaakuUITestsLaunchTests: XCTestCase {
