@@ -1,0 +1,1 @@
+extension KeyPath: @unchecked Sendable {}
