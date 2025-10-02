@@ -1,4 +1,5 @@
 import Foundation
+import SwiftData
 import os
 
 extension Folder {
@@ -29,9 +30,19 @@ extension Folder {
     func append(_ bookmark: Bookmark) {
         (self as Folder?).append(bookmark)
     }
+
+    static func childrenPredicate(parent: Folder?) -> Predicate<Folder> {
+        let parentID = parent?.persistentModelID
+
+        return #Predicate { folder in folder.parent?.persistentModelID == parentID }
+    }
 }
 
 nonisolated extension Folder? {
+    func canAppend(_ child: Folder) -> Bool {
+        self?.canAppend(child) ?? true
+    }
+
     func append(_ child: Folder) {
         if self == child.parent {
             return

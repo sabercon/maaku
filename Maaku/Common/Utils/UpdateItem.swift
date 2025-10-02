@@ -1,7 +1,7 @@
 import Foundation
 
 nonisolated enum UpdateItem<T> {
-    case to(newValue: T)
+    case to(T)
     case ignored
 
     func apply(f: (T) -> Void) {

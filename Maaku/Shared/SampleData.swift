@@ -7,10 +7,10 @@ struct PreviewSampleData: PreviewModifier {
         let container = try ModelContainer(for: Bookmark.self, configurations: config)
         let context = container.mainContext
 
-        Folder.examples.forEach { context.insert($0) }
-        Bookmark.examples.forEach { context.insert($0) }
-        Bookmark.unsortedExamples.forEach { context.insert($0) }
-        Bookmark.deletedExamples.forEach { context.insert($0) }
+        Folder.examples.reversed().forEach { context.insert($0) }
+        Bookmark.examples.reversed().forEach { context.insert($0) }
+        Bookmark.unsortedExamples.reversed().forEach { context.insert($0) }
+        Bookmark.deletedExamples.reversed().forEach { context.insert($0) }
 
         return container
     }
