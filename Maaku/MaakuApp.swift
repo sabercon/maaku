@@ -1,23 +1,14 @@
-//
-//  MaakuApp.swift
-//  Maaku
-//
-//  Created by SaberCon on 2025-09-20.
-//
-
-import SwiftUI
 import SwiftData
+import SwiftUI
 
 @main
 struct MaakuApp: App {
     var sharedModelContainer: ModelContainer = {
-        let schema = Schema([
-            Item.self,
-        ])
-        let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
+        let schema = Schema([Bookmark.self, Folder.self])
+        let config = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
 
         do {
-            return try ModelContainer(for: schema, configurations: [modelConfiguration])
+            return try ModelContainer(for: schema, configurations: [config])
         } catch {
             fatalError("Could not create ModelContainer: \(error)")
         }

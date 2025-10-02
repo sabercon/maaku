@@ -1,66 +1,42 @@
-//
-//  ContentView.swift
-//  Maaku
-//
-//  Created by SaberCon on 2025-09-20.
-//
-
 import SwiftUI
-import SwiftData
 
 struct ContentView: View {
-    @Environment(\.modelContext) private var modelContext
-    @Query private var items: [Item]
+    private let navigationStatus = NavigationStatus<NavigationTarget>()
+
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
     var body: some View {
         NavigationSplitView {
-            List {
-                ForEach(items) { item in
-                    NavigationLink {
-                        Text("Item at \(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))")
-                    } label: {
-                        Text(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))
-                    }
-                }
-                .onDelete(perform: deleteItems)
-            }
-#if os(macOS)
-            .navigationSplitViewColumnWidth(min: 180, ideal: 200)
-#endif
-            .toolbar {
-#if os(iOS)
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    EditButton()
-                }
-#endif
-                ToolbarItem {
-                    Button(action: addItem) {
-                        Label("Add Item", systemImage: "plus")
-                    }
-                }
-            }
+            HomePage()
         } detail: {
-            Text("Select an item")
-        }
-    }
-
-    private func addItem() {
-        withAnimation {
-            let newItem = Item(timestamp: Date())
-            modelContext.insert(newItem)
-        }
-    }
-
-    private func deleteItems(offsets: IndexSet) {
-        withAnimation {
-            for index in offsets {
-                modelContext.delete(items[index])
+            NavigationStack {
+                if let target = navigationStatus.target {
+                    target.destination()
+                        .navigationDestination(for: NavigationTarget.self) {
+                            $0.destination()
+                        }
+                } else {
+                    errorView
+                }
             }
         }
+        .modifier(BasicControls())
+        .environment(\.navigationStatus, navigationStatus)
+        .environment(\.windowHorizontalSizeClass, horizontalSizeClass)
+        .onChange(of: horizontalSizeClass, initial: true) {
+            if horizontalSizeClass == .regular && navigationStatus.target == nil {
+                navigationStatus.target = .all
+            }
+        }
+    }
+
+    @ViewBuilder var errorView: some View {
+        let desc = Text("This page is not expected to be seen. 😨")
+
+        ContentUnavailableView("BUG FOUND", systemImage: "ladybug", description: desc)
     }
 }
 
-#Preview {
+#Preview(traits: .sampleData) {
     ContentView()
-        .modelContainer(for: Item.self, inMemory: true)
 }
