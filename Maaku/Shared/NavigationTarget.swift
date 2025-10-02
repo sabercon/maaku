@@ -7,15 +7,16 @@ enum NavigationTarget: Hashable {
     case folder(Folder)
 
     @ViewBuilder func destination() -> some View {
-        //        switch self {
-        //        case .all:
-        //            AllBookmarksPage()
-        //        case .deleted:
-        //            DeletedBookmarksPage()
-        //        case .folder(let f):
-        //            FolderPage(f)
-        //        }
-        Text("Placeholder")
+        switch self {
+        case .all:
+            AllBookmarksPage()
+        case .unsorted:
+            UnsortedBookmarksPage()
+        case .deleted:
+            DeletedBookmarksPage()
+        case .folder(let f):
+            FolderPage(f)
+        }
     }
 }
 

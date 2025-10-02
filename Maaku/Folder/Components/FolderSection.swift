@@ -3,7 +3,7 @@ import SwiftUI
 struct FolderSection: View {
     private let root: Folder?
 
-    init(root: Folder?) {
+    init(root: Folder? = nil) {
         self.root = root
     }
 
