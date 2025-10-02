@@ -29,7 +29,7 @@
         }
     }
 
-    @Observable class SafariViewModal: ModalControl {
+    @Observable class SafariModal: ModalControl {
         private var urlPresented: IdentifiableWrapper<URL>?
 
         func open(url: URL) {
@@ -42,7 +42,7 @@
             let url: URL
             @ViewBuilder let label: Label
 
-            @Environment(SafariViewModal.self) private var control
+            @Environment(SafariModal.self) private var control
 
             var body: some View {
                 SwiftUI.Button {
@@ -58,7 +58,7 @@
         }
 
         private struct Setup: ViewModifier {
-            @Bindable var control: SafariViewModal
+            @Bindable var control: SafariModal
 
             func body(content: Content) -> some View {
                 content.fullScreenCover(item: $control.urlPresented) {
@@ -69,9 +69,9 @@
     }
 
     #Preview {
-        SafariViewModal.Button(url: URL(string: "https://github.com")!) {
+        SafariModal.Button(url: URL(string: "https://github.com")!) {
             Text("Open Github")
         }
-        .setupModalControl(SafariViewModal())
+        .setupModalControl(SafariModal())
     }
 #endif

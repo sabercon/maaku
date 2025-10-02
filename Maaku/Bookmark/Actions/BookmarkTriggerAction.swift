@@ -8,7 +8,7 @@ struct BookmarkTriggerAction: ViewModifier {
     }
 
     func body(content: Content) -> some View {
-        SafariViewModal.Button(url: bookmark.url) {
+        SafariModal.Button(url: bookmark.url) {
             content.contentShape(.buttonBorder)
         }
         .buttonStyle(.plain)

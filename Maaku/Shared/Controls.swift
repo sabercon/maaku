@@ -12,8 +12,8 @@ struct BasicControls: ViewModifier {
     private let folderMove = FolderMove()
     private let folderDelete = FolderDelete()
 
-    //    private let settingsOpen = SettingsOpen()
-    private let safariViewModal = SafariViewModal()
+    private let settingsModal = SettingsModal()
+    private let safariViewModal = SafariModal()
 
     func body(content: Content) -> some View {
         content
@@ -26,7 +26,7 @@ struct BasicControls: ViewModifier {
             .setupModalControl(folderRename)
             .setupModalControl(folderMove)
             .setupModalControl(folderDelete)
-            //            .setupModalControl(settingsOpen)
+            .setupModalControl(settingsModal)
             .setupModalControl(safariViewModal)
     }
 }

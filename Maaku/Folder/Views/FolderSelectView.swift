@@ -4,8 +4,6 @@ struct FolderSelectView: View {
     private let canSelect: (Folder?) -> Bool
     private let onSelect: (Folder?) -> Void
 
-    private let folderAdd = FolderAdd()
-
     @Environment(\.dismiss) private var dismiss
 
     init(canSelect: @escaping (Folder?) -> Bool, onSelect: @escaping (Folder?) -> Void) {
@@ -26,7 +24,7 @@ struct FolderSelectView: View {
         }
         .listStyle(.insetGrouped)
         .navigationInlineTitle("Select a Folder")
-        .setupModalControl(folderAdd)
+        .setupModalControl(FolderAdd())
     }
 
     private func selectButton(_ folder: Folder?) -> some View {
