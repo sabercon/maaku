@@ -1,32 +1,32 @@
 import SwiftUI
 
 struct BasicControls: ViewModifier {
-//    private let bookmarkAdd = BookmarkAdd()
-//    private let bookmarkEdit = BookmarkEdit()
-//    private let bookmarkMove = BookmarkMove()
-//    private let bookmarkDetail = BookmarkDetail()
-    
+    private let bookmarkAdd = BookmarkAdd()
+    private let bookmarkEdit = BookmarkEdit()
+    private let bookmarkMove = BookmarkMove()
+    private let bookmarkDetail = BookmarkDetail()
+
     private let folderAdd = FolderAdd()
     private let folderQuickAdd = FolderQuickAdd()
     private let folderRename = FolderRename()
     private let folderMove = FolderMove()
     private let folderDelete = FolderDelete()
-    
-//    private let settingsOpen = SettingsOpen()
+
+    //    private let settingsOpen = SettingsOpen()
     private let safariViewModal = SafariViewModal()
 
     func body(content: Content) -> some View {
         content
-//            .setupModalControl(bookmarkAdd)
-//            .setupModalControl(bookmarkEdit)
-//            .setupModalControl(bookmarkMove)
-//            .setupModalControl(bookmarkDetail)
+            .setupModalControl(bookmarkAdd)
+            .setupModalControl(bookmarkEdit)
+            .setupModalControl(bookmarkMove)
+            .setupModalControl(bookmarkDetail)
             .setupModalControl(folderAdd)
             .setupModalControl(folderQuickAdd)
             .setupModalControl(folderRename)
             .setupModalControl(folderMove)
             .setupModalControl(folderDelete)
-//            .setupModalControl(settingsOpen)
+            //            .setupModalControl(settingsOpen)
             .setupModalControl(safariViewModal)
     }
 }

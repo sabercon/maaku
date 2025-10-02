@@ -1,7 +1,8 @@
+import SwiftData
 import SwiftUI
 
 @Observable class FolderQuickAdd: ModalControl {
-    private var showModal = false
+    private var isPresented = false
 
     private var parentAddedTo: Folder?
 
@@ -20,7 +21,7 @@ import SwiftUI
             SwiftUI.Button("Add Folder", systemImage: "folder.badge.plus") {
                 control.newFolderName = ""
                 control.parentAddedTo = parent
-                control.showModal = true
+                control.isPresented = true
             }
         }
     }
@@ -32,12 +33,18 @@ import SwiftUI
     private struct Setup: ViewModifier {
         @Bindable var control: FolderQuickAdd
 
+        @Environment(\.modelContext) private var modelContext
+
         func body(content: Content) -> some View {
-            content.cancellableAlert("New Folder", isPresented: $control.showModal) {
+            content.cancellableAlert("New Folder", isPresented: $control.isPresented) {
                 TextField("Name", text: $control.newFolderName)
 
                 SwiftUI.Button("Save") {
-                    Folder.insert(name: control.newFolderName, parent: control.parentAddedTo)
+                    let newFolder = Folder.create(
+                        name: control.newFolderName,
+                        parent: control.parentAddedTo,
+                    )
+                    modelContext.insert(newFolder)
                 }
                 .disabled(control.newFolderName.isEmpty)
             } message: {

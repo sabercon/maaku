@@ -1,7 +1,7 @@
 import SwiftUI
 
 @Observable class FolderAdd: ModalControl {
-    private var showModal = false
+    private var isPresented = false
 
     private var defaultParentAddedTo: Folder?
 
@@ -17,7 +17,7 @@ import SwiftUI
         var body: some View {
             SwiftUI.Button("New Folder", systemImage: "folder.badge.plus") {
                 control.defaultParentAddedTo = defaultParent
-                control.showModal = true
+                control.isPresented = true
             }
         }
     }
@@ -30,7 +30,7 @@ import SwiftUI
         @Bindable var control: FolderAdd
 
         func body(content: Content) -> some View {
-            content.cancellableSheet(isPresented: $control.showModal) {
+            content.cancellableSheet(isPresented: $control.isPresented) {
                 FolderEditView(defaultParent: control.defaultParentAddedTo)
             }
         }

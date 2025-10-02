@@ -39,9 +39,9 @@ import SwiftData
         link: URL? = nil,
         name: String = "",
         note: String = "",
-        order: Int = Order.min,
-        createdAt: Foundation.Date = Date.now,
-        updatedAt: Foundation.Date = Date.now,
+        order: Int = .min,
+        createdAt: Foundation.Date = .now,
+        updatedAt: Foundation.Date = .now,
         deletedAt: Date? = nil,
         refreshedAt: Date? = nil,
         metadataUrl: URL? = nil,
@@ -100,6 +100,10 @@ import SwiftData
     var pic: Data? {
         metadataImage ?? metadataIcon
     }
+    
+    var isSoftDeleted: Bool {
+        deletedAt != nil
+    }
 
     func refresh() async throws {
         let metadata = try await LinkMetadata.fetched(from: url)
@@ -110,12 +114,12 @@ import SwiftData
         self.metadataSummary = metadata.summary ?? ""
         self.metadataIcon = metadata.icon
         self.metadataImage = metadata.image
-        self.refreshedAt = Date.now
+        self.refreshedAt = .now
     }
 
     func softDelete() {
         folder?.remove(self)
-        deletedAt = Date.now
+        deletedAt = .now
     }
 
     func hardDelete() {

@@ -1,3 +1,4 @@
+import SwiftData
 import SwiftUI
 
 struct FolderEditView: View {
@@ -5,6 +6,8 @@ struct FolderEditView: View {
 
     @State private var newName: String
     @State private var newParent: Optional<Folder>
+
+    @Environment(\.modelContext) private var modelContext
 
     init(_ folder: Folder? = nil, defaultParent: Folder? = nil) {
         self.folder = folder
@@ -36,7 +39,8 @@ struct FolderEditView: View {
         if let folder {
             folder.update(name: .to(newName), parent: .to(newParent))
         } else {
-            Folder.insert(name: newName, parent: newParent)
+            let newFolder = Folder.create(name: newName, parent: newParent)
+            modelContext.insert(newFolder)
         }
     }
 }

@@ -25,9 +25,9 @@ import os
     init(
         key: String = UUID().uuidString,
         name: String = "",
-        order: Int = Order.min,
-        createdAt: Foundation.Date = Date.now,
-        updatedAt: Foundation.Date = Date.now,
+        order: Int = .min,
+        createdAt: Foundation.Date = .now,
+        updatedAt: Foundation.Date = .now,
         parent: Folder? = nil,
         children: [Folder]? = nil,
         bookmarks: [Bookmark]? = nil

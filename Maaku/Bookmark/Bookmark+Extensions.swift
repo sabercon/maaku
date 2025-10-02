@@ -13,16 +13,16 @@ extension Bookmark {
 
     @MainActor
     func update(
-        link: UpdateItem<URL> = .ignored,
-        name: UpdateItem<String> = .ignored,
-        note: UpdateItem<String> = .ignored,
-        folder: UpdateItem<Folder?> = .ignored,
+        link: UpdateItem<URL> = .noAction,
+        name: UpdateItem<String> = .noAction,
+        note: UpdateItem<String> = .noAction,
+        folder: UpdateItem<Folder?> = .noAction,
     ) {
         link.apply { updateLink($0) }
         name.apply { self.name = $0 }
         note.apply { self.note = $0 }
         folder.apply { $0.append(self) }
-        self.updatedAt = Date.now
+        self.updatedAt = .now
     }
 
     @MainActor
@@ -42,5 +42,20 @@ extension Bookmark {
 
         self.link = link
         startRefreshing()
+    }
+
+    private func recover(to folder: Folder?) {
+        guard isSoftDeleted else {
+            Log.data.fault("Cannot recover bookmark '\(self.url)' because it has not been deleted.")
+            return
+        }
+
+        deletedAt = nil
+        
+        if let folder {
+            folder.append(self)
+        } else {
+            order = .min
+        }
     }
 }

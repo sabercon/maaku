@@ -4,19 +4,19 @@ import os
 
 extension Folder {
     @discardableResult
-    static func insert(name: String, parent: Folder?) -> Self {
+    static func create(name: String, parent: Folder?) -> Self {
         let newModel = Self(name: name)
         parent.append(newModel)
         return newModel
     }
 
     func update(
-        name: UpdateItem<String> = .ignored,
-        parent: UpdateItem<Folder?> = .ignored,
+        name: UpdateItem<String> = .noAction,
+        parent: UpdateItem<Folder?> = .noAction,
     ) {
         name.apply { self.name = $0 }
         parent.apply { $0.append(self) }
-        self.updatedAt = Date.now
+        self.updatedAt = .now
     }
 
     func canAppend(_ child: Folder) -> Bool {
@@ -48,8 +48,8 @@ nonisolated extension Folder? {
             return
         }
 
-        guard self == nil || self!.canAppend(child) else {
-            Log.data.fault("Cannot append folder '\(child.name)' in '\(self!.name)'")
+        guard self.canAppend(child) else {
+            Log.data.fault("Cannot append folder '\(child.name)' in '\(self!.name)'.")
             return
         }
 
@@ -57,7 +57,7 @@ nonisolated extension Folder? {
         self?.children.append(child)
 
         child.parent = self
-        child.order = Order.min
+        child.order = .min
     }
 
     func append(_ bookmark: Bookmark) {
@@ -69,6 +69,6 @@ nonisolated extension Folder? {
         self?.bookmarks.append(bookmark)
 
         bookmark.folder = self
-        bookmark.order = Order.min
+        bookmark.order = .min
     }
 }

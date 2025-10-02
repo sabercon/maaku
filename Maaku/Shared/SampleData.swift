@@ -62,8 +62,6 @@ extension Bookmark {
         ].map { Bookmark(link: URL(string: $0)!) }
         bookmarks.reversed().forEach { Folder.example.append($0) }
 
-        bookmarks.forEach { $0.startRefreshing() }
-
         return bookmarks
     }()
 
