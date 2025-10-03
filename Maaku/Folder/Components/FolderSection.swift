@@ -22,7 +22,7 @@ struct FolderSection: View {
 
 #Preview(traits: .controls, .sampleData) {
     List {
-        FolderSection(root: Folder.example)
+        FolderSection()
     }
     .listStyle(.sidebar)
 }

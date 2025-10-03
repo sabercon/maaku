@@ -9,7 +9,7 @@ import SwiftUI
         }
 
         var body: some View {
-            Button("Delete", systemImage: "trash", role: .destructive) {
+            DeleteButton {
                 bookmark.softDelete()
             }
         }
@@ -23,7 +23,7 @@ import SwiftUI
         }
 
         var body: some View {
-            Button("Delete", systemImage: "trash", role: .destructive) {
+            DeleteButton {
                 bookmark.hardDelete()
             }
         }
@@ -31,6 +31,6 @@ import SwiftUI
 }
 
 #Preview {
-    BookmarkDelete.SoftButton(Bookmark.example)
-    BookmarkDelete.HardButton(Bookmark.example)
+    BookmarkDelete.SoftButton(.example())
+    BookmarkDelete.HardButton(.exampleDeleted())
 }

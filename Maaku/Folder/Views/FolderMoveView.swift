@@ -17,6 +17,6 @@ struct FolderMoveView: View {
 
 #Preview(traits: .sampleData) {
     NavigationStack {
-        FolderMoveView(Folder.example)
+        FolderMoveView(.exampleLeaf())
     }
 }

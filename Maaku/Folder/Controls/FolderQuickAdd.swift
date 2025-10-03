@@ -55,6 +55,6 @@ import SwiftUI
 }
 
 #Preview {
-    FolderQuickAdd.Button(parent: Folder.example)
+    FolderQuickAdd.Button()
         .setupModalControl(FolderQuickAdd())
 }

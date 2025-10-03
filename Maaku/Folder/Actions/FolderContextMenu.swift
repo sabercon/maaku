@@ -22,5 +22,5 @@ struct FolderContextMenu: ViewModifier {
 
 #Preview(traits: .controls) {
     Text("Folder")
-        .modifier(FolderContextMenu(for: Folder.example))
+        .modifier(FolderContextMenu(for: .exampleRoot()))
 }

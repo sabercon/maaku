@@ -1,8 +1,12 @@
 import SwiftUI
 
-extension TextField {
+extension View {
     func defaultFocused() -> some View {
         modifier(DefaultFocusedModifier())
+    }
+
+    func defaultAllSelected() -> some View {
+        modifier(DefaultAllSelectedModifier())
     }
 }
 
@@ -16,5 +20,17 @@ struct DefaultFocusedModifier: ViewModifier {
             .onAppear {
                 isFocused = true
             }
+    }
+}
+
+struct DefaultAllSelectedModifier: ViewModifier {
+    func body(content: Content) -> some View {
+        content.onReceive(
+            NotificationCenter.default.publisher(for: UITextField.textDidBeginEditingNotification)
+        ) {
+            if let textField = $0.object as? UITextField {
+                textField.selectAll(nil)
+            }
+        }
     }
 }

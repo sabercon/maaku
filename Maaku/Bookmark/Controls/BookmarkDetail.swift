@@ -1,7 +1,7 @@
 import SwiftUI
 
 @Observable class BookmarkDetail: ModalControl {
-    var bookmarkPresented: Bookmark?
+    private var bookmarkPresented: Bookmark?
 
     struct Button: View {
         private let bookmark: Bookmark
@@ -35,6 +35,6 @@ import SwiftUI
 }
 
 #Preview {
-    BookmarkDetail.Button(Bookmark.example)
+    BookmarkDetail.Button(.example())
         .setupModalControl(BookmarkDetail())
 }

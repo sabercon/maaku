@@ -20,6 +20,7 @@ struct FolderEditView: View {
             Section {
                 TextField("Name", text: $newName)
                     .defaultFocused()
+                    .defaultAllSelected()
             }
 
             FolderSelector("Parent", selection: $newParent) {
@@ -53,6 +54,6 @@ struct FolderEditView: View {
 
 #Preview("Edit", traits: .sampleData) {
     NavigationStack {
-        FolderEditView(Folder.example)
+        FolderEditView(.exampleRoot())
     }
 }

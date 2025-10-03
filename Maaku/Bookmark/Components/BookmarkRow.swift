@@ -43,10 +43,9 @@ struct BookmarkRow: View {
 }
 
 #Preview {
-    let _ = Bookmark.examples[0].startRefreshing()
-    let _ = Bookmark.examples[1].startRefreshing()
-
-    List(Bookmark.examples) {
-        BookmarkRow($0)
+    List {
+        BookmarkRow(.example())
+        BookmarkRow(.exampleRefreshed())
+        BookmarkRow(.exampleDeleted())
     }
 }

@@ -1,3 +1,4 @@
+import SwiftData
 import SwiftUI
 
 struct FolderPage: View {
@@ -11,54 +12,32 @@ struct FolderPage: View {
 
     var body: some View {
         Group {
-            if isSubFoldersShowing || !folder.isEmpty {
-                list
+            if isSubFoldersShowing {
+                fullList
+            } else if isBookmarksShowing {
+                List { BookmarkMovableList(folder.sortedBookmarks) }
             } else {
                 noBookmarkPlaceholder
             }
         }
         .navigationTitle(folder.name)
+        .navigationSubtitle(PageStats.bookmarkCount(folder.bookmarkCount))
         .toolbar { topBar }
         .toolbar { bottomBar }
     }
 
-    private var list: some View {
+    @ViewBuilder private var fullList: some View {
         List {
-            if isSubFoldersShowing {
-                FolderSection(root: folder)
+            FolderSection(root: folder)
 
+            if isBookmarksShowing {
                 Section("Bookmarks") {
-                    bookmarkList
+                    BookmarkMovableList(folder.sortedBookmarks)
                 }
-            } else {
-                bookmarkList
             }
         }
         .listStyle(.sidebar)
         .headerProminence(.increased)
-    }
-
-    private var bookmarkList: some View {
-        let bookmarks = folder.sortedBookmarks
-
-        return BookmarkCommonList(bookmarks)
-            .onMove { indices, target in
-                var lastOrder = target == 0 ? Order.min : bookmarks[target - 1].order
-                for i in indices {
-                    bookmarks[i].order = lastOrder + 1
-                    lastOrder = bookmarks[i].order
-                }
-                for i in target..<bookmarks.count {
-                    if indices.contains(i) {
-                        continue
-                    }
-                    if bookmarks[i].order > lastOrder {
-                        break
-                    }
-                    bookmarks[i].order = lastOrder + 1
-                    lastOrder = bookmarks[i].order
-                }
-            }
     }
 
     @ToolbarContentBuilder private var topBar: some ToolbarContent {
@@ -76,13 +55,6 @@ struct FolderPage: View {
     }
 
     @ToolbarContentBuilder private var bottomBar: some ToolbarContent {
-        ToolbarItem(placement: .status) {
-            PageStats(
-                bookmarkCount: folder.bookmarks.count,
-                folderCount: isSubFoldersShowing ? folder.descendentCount : 0,
-            )
-        }
-
         ToolbarItemGroup(placement: .bottomBar) {
             Spacer()
             BookmarkAdd.Button(defaultFolder: folder)
@@ -92,24 +64,32 @@ struct FolderPage: View {
     private var isSubFoldersShowing: Bool {
         windowHorizontalSizeClass != .regular && !folder.isLeaf
     }
+
+    private var isBookmarksShowing: Bool {
+        !folder.isEmpty
+    }
 }
 
 #Preview(traits: .controls, .sampleData) {
+    @Previewable @Query var folders: [Folder]
+
+    let folder = folders.first { !$0.isLeaf && !$0.isEmpty }!
+
     NavigationStack {
-        FolderPage(Folder.example)
+        FolderPage(folder)
             .environment(\.windowHorizontalSizeClass, .compact)
     }
 }
 
-#Preview("Sidebar", traits: .controls, .sampleData) {
+#Preview("Sidebar", traits: .controls) {
     NavigationStack {
-        FolderPage(Folder.example)
+        FolderPage(.exampleRootWithBookmarks())
             .environment(\.windowHorizontalSizeClass, .regular)
     }
 }
 
-#Preview("Empty", traits: .controls, .sampleData) {
+#Preview("Empty", traits: .controls) {
     NavigationStack {
-        FolderPage(Folder.examples[1])
+        FolderPage(.exampleLeaf())
     }
 }

@@ -12,21 +12,25 @@ struct UnsortedBookmarksPage: View {
         Group {
             if !bookmarks.isEmpty {
                 List {
-                    BookmarkCommonList(bookmarks)
+                    BookmarkMovableList(bookmarks)
                 }
             } else {
                 noBookmarkPlaceholder
             }
         }
-        .navigationTitle("Unsorted Bookmarks")
+        .navigationTitle("Unsorted")
+        .navigationSubtitle(PageStats.bookmarkCount(bookmarks.count))
+        .toolbar { topBar }
         .toolbar { bottomBar }
     }
 
-    @ToolbarContentBuilder private var bottomBar: some ToolbarContent {
-        ToolbarItem(placement: .status) {
-            PageStats(bookmarkCount: bookmarks.count)
+    @ToolbarContentBuilder private var topBar: some ToolbarContent {
+        ToolbarItem(placement: .topBarTrailing) {
+            EditButton()
         }
+    }
 
+    @ToolbarContentBuilder private var bottomBar: some ToolbarContent {
         ToolbarItemGroup(placement: .bottomBar) {
             Spacer()
             BookmarkAdd.Button()

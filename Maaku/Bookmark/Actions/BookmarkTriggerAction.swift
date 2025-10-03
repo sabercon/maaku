@@ -21,6 +21,6 @@ struct BookmarkTriggerAction: ViewModifier {
             Text("Trigger")
             Spacer()
         }
-        .modifier(BookmarkTriggerAction(for: Bookmark.example))
+        .modifier(BookmarkTriggerAction(for: .example()))
     }
 }

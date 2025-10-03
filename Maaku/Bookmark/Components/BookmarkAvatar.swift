@@ -26,8 +26,6 @@ struct BookmarkAvatar: View {
 }
 
 #Preview {
-    let _ = Bookmark.example.startRefreshing()
-
-    BookmarkAvatar(Bookmark.example)
-    BookmarkAvatar(Bookmark.examples[1])
+    BookmarkAvatar(.example())
+    BookmarkAvatar(.exampleRefreshed())
 }

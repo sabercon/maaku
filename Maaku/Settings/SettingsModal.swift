@@ -1,7 +1,7 @@
 import SwiftUI
 
 @Observable class SettingsModal: ModalControl {
-    var isPresented: Bool = false
+    private var isPresented = false
 
     struct Button: View {
 

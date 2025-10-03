@@ -37,7 +37,7 @@ import SwiftUI
     }
 }
 
-#Preview(traits: .sampleData) {
-    FolderAdd.Button(defaultParent: Folder.example)
+#Preview {
+    FolderAdd.Button()
         .setupModalControl(FolderAdd())
 }

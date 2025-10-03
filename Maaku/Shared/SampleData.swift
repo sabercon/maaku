@@ -7,16 +7,23 @@ struct PreviewSampleData: PreviewModifier {
         let container = try ModelContainer(for: Bookmark.self, configurations: config)
         let context = container.mainContext
 
-        Folder.examples.reversed().forEach { context.insert($0) }
-        Bookmark.examples.reversed().forEach { context.insert($0) }
-        Bookmark.unsortedExamples.reversed().forEach { context.insert($0) }
-        Bookmark.deletedExamples.reversed().forEach { context.insert($0) }
+        seedData(in: context)
 
         return container
     }
 
     func body(content: Content, context: ModelContainer) -> some View {
         content.modelContainer(context)
+    }
+
+    private static func seedData(in context: ModelContext) {
+        let folders = Folder.examplesTree()
+        folders.forEach { context.insert($0) }
+
+        let bookmarks = Bookmark.examples()
+        bookmarks.prefix(4).forEach { folders[0].append($0) }
+        bookmarks.suffix(4).forEach { $0.softDelete() }
+        bookmarks.forEach { context.insert($0) }
     }
 }
 
@@ -25,9 +32,8 @@ extension PreviewTrait where T == Preview.ViewTraits {
 }
 
 extension Folder {
-    @MainActor
-    static let examples = {
-        let roots = (1...4).map { Folder(name: "Root\($0)") }
+    static func examplesTree() -> [Folder] {
+        let roots = (1...4).map { Folder(name: "Root\($0)", order: $0) }
 
         (1...3).reversed().forEach {
             roots[0].append(Folder(name: "Root1 Sub\($0)"))
@@ -36,64 +42,79 @@ extension Folder {
             roots[0].children![0].append(Folder(name: "Root1 Sub1 Sub\($0)"))
         }
 
-        return roots
-    }()
+        (1...5).reversed().forEach {
+            roots[2].append(Folder(name: "Root3 Sub\($0)"))
+        }
 
-    @MainActor
-    static var example: Folder {
-        examples[0]
+        return roots
+    }
+
+    static func exampleRoot() -> Folder {
+        examplesTree()[0]
+    }
+
+    static func exampleLeaf() -> Folder {
+        examplesTree()[1]
+    }
+
+    static func exampleRootWithBookmarks() -> Folder {
+        let folder = exampleRoot()
+        Bookmark.examples().forEach { folder.append($0) }
+        return folder
+    }
+
+    static func exampleLeafWithBookmarks() -> Folder {
+        let folder = exampleLeaf()
+        Bookmark.examples().forEach { folder.append($0) }
+        return folder
     }
 }
 
 extension Bookmark {
-    @MainActor
-    static let examples = {
+    static func examples() -> [Bookmark] {
         let bookmarks = [
             "https://www.youtube.com/@wenkaiyn",
-            "https://www.youtube.com/watch?v=GgU-q_KTiKY&list=PLKinIr7xuSqhtrXFJoOoihEpkpOCGnRC4",
-            "https://github.com/sabercon",
-            "https://github.com/sabercon/mini-calendar",
             "https://x.com/wenkaiyn",
             "https://www.reddit.com/user/wenkaiyn/",
-            "https://news.ycombinator.com/front",
-            "https://developer.apple.com/develop/",
+            "https://github.com/sabercon/mini-calendar",
             "https://developer.apple.com/design/human-interface-guidelines",
             "https://support.apple.com/guide/applestyleguide/welcome/web",
-        ].map { Bookmark(link: URL(string: $0)!) }
-        bookmarks.reversed().forEach { Folder.example.append($0) }
-
-        return bookmarks
-    }()
-
-    @MainActor
-    static let unsortedExamples = {
-        let bookmarks = [
-            "https://x.com/wenkaiyn/status/1880510433595163004",
-            "https://www.reddit.com/r/macapps/comments/1i3yfc2/i_created_an_opensource_menu_bar_calendar/",
             "https://www.bilibili.com/video/BV1Ee4y1Z7NZ?share_source=copy_web",
             "https://mp.weixin.qq.com/s/EO4AbNdgr3dfiyU7lIxRhg",
             "https://www.zhihu.com/question/1904638825868785238",
-        ].map { Bookmark(link: URL(string: $0)!) }
-
-        return bookmarks
-    }()
-
-    @MainActor
-    static let deletedExamples = {
-        let bookmarks = [
-            "https://juejin.cn/post/7460898880696320039",
-            "https://v2ex.com/t/1130817#reply34",
             "https://www.swift.org/documentation/",
             "https://www.hackingwithswift.com/100/swiftui",
             "https://www.swiftful-thinking.com/store",
         ].map { Bookmark(link: URL(string: $0)!) }
-        bookmarks.reversed().forEach { $0.softDelete() }
 
         return bookmarks
-    }()
+    }
 
     @MainActor
-    static var example: Bookmark {
-        examples[0]
+    static func examplesRefreshed() -> [Bookmark] {
+        let bookmarks = examples()
+        bookmarks.forEach { $0.startRefreshing() }
+        return bookmarks
+    }
+
+    static func examplesDeleted() -> [Bookmark] {
+        let bookmarks = examples()
+        bookmarks.forEach { $0.softDelete() }
+        return bookmarks
+    }
+
+    static func example() -> Bookmark {
+        examples()[0]
+    }
+
+    @MainActor
+    static func exampleRefreshed() -> Bookmark {
+        let bookmark = example()
+        bookmark.startRefreshing()
+        return bookmark
+    }
+
+    static func exampleDeleted() -> Bookmark {
+        examplesDeleted()[0]
     }
 }

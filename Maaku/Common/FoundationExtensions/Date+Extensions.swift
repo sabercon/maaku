@@ -1,5 +1,4 @@
 import Foundation
-import Playgrounds
 
 nonisolated extension Date {
     static var currentTimeMillis: Int {
@@ -9,8 +8,4 @@ nonisolated extension Date {
     static var currentTimeMicro: Int {
         Int(now.timeIntervalSince1970 * 1_000_000)
     }
-}
-
-#Playground {
-    _ = Date.now.timeIntervalSince1970
 }

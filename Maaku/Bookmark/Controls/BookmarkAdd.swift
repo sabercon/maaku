@@ -37,7 +37,7 @@ import SwiftUI
     }
 }
 
-#Preview(traits: .sampleData) {
-    BookmarkAdd.Button(defaultFolder: Folder.example)
+#Preview {
+    BookmarkAdd.Button()
         .setupModalControl(BookmarkAdd())
 }

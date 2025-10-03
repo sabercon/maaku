@@ -3,6 +3,7 @@ import SwiftUI
 struct FolderSelectView: View {
     private let canSelect: (Folder?) -> Bool
     private let onSelect: (Folder?) -> Void
+    private let folderAdd = FolderAdd()
 
     @Environment(\.dismiss) private var dismiss
 
@@ -22,20 +23,31 @@ struct FolderSelectView: View {
                 selectButton($0)
             }
         }
-        .listStyle(.insetGrouped)
         .navigationInlineTitle("Select a Folder")
-        .setupModalControl(FolderAdd())
+        .setupModalControl(folderAdd)
     }
 
-    private func selectButton(_ folder: Folder?) -> some View {
+    @ViewBuilder private func selectButton(_ folder: Folder?) -> some View {
         let name = folder?.name ?? "None"
         let symbol = folder == nil ? "folder.badge.questionmark" : "folder"
+        let isSelectable = canSelect(folder)
 
-        return Button(name, systemImage: symbol) {
+        Button {
             onSelect(folder)
             dismiss()
+        } label: {
+            if isSelectable {
+                Label {
+                    Text(name).foregroundStyle(Color.primary)
+                } icon: {
+                    Image(systemName: symbol).foregroundStyle(.tint)
+                }
+            } else {
+                Label(name, systemImage: symbol)
+                    .foregroundStyle(.tertiary)
+            }
         }
-        .disabled(!canSelect(folder))
+        .disabled(!isSelectable)
     }
 }
 
@@ -71,7 +83,7 @@ struct FolderSelector: View {
     NavigationStack {
         Form {
             FolderSelector("Folder", selection: $folder) {
-                $0.canAppend(Folder.example)
+                folder == nil || $0.canAppend(folder!)
             }
         }
     }

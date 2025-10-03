@@ -15,7 +15,7 @@ import SwiftUI
         }
 
         var body: some View {
-            SwiftUI.Button("Delete", systemImage: "trash", role: .destructive) {
+            DeleteButton {
                 if folder.canDeleteSafely() {
                     handleDelete(folder: folder, navigationStatus: navigationStatus)
                 } else {
@@ -54,9 +54,8 @@ import SwiftUI
 }
 
 #Preview {
-    // Trigger the init of bookmark examples
-    let _ = Bookmark.examples
-
-    FolderDelete.Button(Folder.examples[0])
+    FolderDelete.Button(.exampleLeaf())
+        .setupModalControl(FolderDelete())
+    FolderDelete.Button(.exampleLeafWithBookmarks())
         .setupModalControl(FolderDelete())
 }

@@ -1,6 +1,5 @@
 import Foundation
 import SwiftData
-import os
 
 @Model final class Folder {
     var key = UUID().uuidString
@@ -25,7 +24,7 @@ import os
     init(
         key: String = UUID().uuidString,
         name: String = "",
-        order: Int = .min,
+        order: Int = Order.min,
         createdAt: Foundation.Date = .now,
         updatedAt: Foundation.Date = .now,
         parent: Folder? = nil,

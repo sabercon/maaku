@@ -23,9 +23,8 @@ struct BookmarkEditView: View {
         Form {
             Section {
                 TextField("Link", text: $newLink)
+                    .textTypeURL()
                     .defaultFocused()
-                    .textContentType(.URL)
-                    .keyboardType(.URL)
             }
 
             Section {
@@ -73,6 +72,6 @@ struct BookmarkEditView: View {
 
 #Preview("Edit", traits: .sampleData) {
     NavigationStack {
-        BookmarkEditView(Bookmark.example)
+        BookmarkEditView(.example())
     }
 }

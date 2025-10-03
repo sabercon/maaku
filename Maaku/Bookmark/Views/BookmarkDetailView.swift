@@ -59,9 +59,13 @@ struct BookmarkDetailView: View {
 }
 
 #Preview {
-    let _ = Bookmark.example.startRefreshing()
-
     NavigationStack {
-        BookmarkDetailView(Bookmark.example)
+        BookmarkDetailView(.example())
+    }
+}
+
+#Preview("Refreshed") {
+    NavigationStack {
+        BookmarkDetailView(.exampleRefreshed())
     }
 }

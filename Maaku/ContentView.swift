@@ -15,8 +15,6 @@ struct ContentView: View {
                         .navigationDestination(for: NavigationTarget.self) {
                             $0.destination()
                         }
-                } else {
-                    errorView
                 }
             }
         }
@@ -28,12 +26,6 @@ struct ContentView: View {
                 navigationStatus.target = .all
             }
         }
-    }
-
-    @ViewBuilder var errorView: some View {
-        let desc = Text("This page is not expected to be seen. 😨")
-
-        ContentUnavailableView("BUG FOUND", systemImage: "ladybug", description: desc)
     }
 }
 

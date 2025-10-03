@@ -15,6 +15,6 @@ struct FolderNavigationAction: ViewModifier {
 #Preview {
     NavigationStack {
         Text("Folder")
-            .modifier(FolderNavigationAction(for: Folder.example))
+            .modifier(FolderNavigationAction(for: .exampleRoot()))
     }
 }

@@ -57,7 +57,7 @@ nonisolated extension Folder? {
         self?.children.append(child)
 
         child.parent = self
-        child.order = .min
+        child.order = Order.min
     }
 
     func append(_ bookmark: Bookmark) {
@@ -69,6 +69,6 @@ nonisolated extension Folder? {
         self?.bookmarks.append(bookmark)
 
         bookmark.folder = self
-        bookmark.order = .min
+        bookmark.order = Order.min
     }
 }

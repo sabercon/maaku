@@ -51,11 +51,11 @@ extension Bookmark {
         }
 
         deletedAt = nil
-        
+
         if let folder {
             folder.append(self)
         } else {
-            order = .min
+            order = Order.min
         }
     }
 }

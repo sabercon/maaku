@@ -73,14 +73,13 @@ struct FolderTree<Label: View>: View {
             } label: {
                 label(root)
             }
-
         }
     }
 }
 
 #Preview(traits: .sampleData) {
     List {
-        FolderGroup(root: Folder.example) {
+        FolderGroup {
             Label($0.name, systemImage: "folder")
         }
     }

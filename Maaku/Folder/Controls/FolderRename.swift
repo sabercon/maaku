@@ -32,6 +32,7 @@ import SwiftUI
         func body(content: Content) -> some View {
             content.cancellableAlert("Rename Folder", item: $control.folderRenamed) { folder in
                 TextField("Name", text: $control.newName)
+                    .defaultAllSelected()
 
                 SwiftUI.Button("Save") {
                     folder.update(name: .to(control.newName))
@@ -43,6 +44,6 @@ import SwiftUI
 }
 
 #Preview {
-    FolderRename.Button(Folder.example)
+    FolderRename.Button(.exampleRoot())
         .setupModalControl(FolderRename())
 }

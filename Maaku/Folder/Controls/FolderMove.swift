@@ -34,7 +34,7 @@ import SwiftUI
     }
 }
 
-#Preview(traits: .sampleData) {
-    FolderMove.Button(Folder.example)
+#Preview {
+    FolderMove.Button(.exampleRoot())
         .setupModalControl(FolderMove())
 }

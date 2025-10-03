@@ -20,13 +20,7 @@ struct DeletedBookmarksPage: View {
             }
         }
         .navigationTitle("Recently Deleted")
-        .toolbar { bottomBar }
-    }
-
-    private var bottomBar: some ToolbarContent {
-        ToolbarItem(placement: .status) {
-            PageStats(bookmarkCount: bookmarks.count)
-        }
+        .navigationSubtitle(PageStats.bookmarkCount(bookmarks.count))
     }
 }
 

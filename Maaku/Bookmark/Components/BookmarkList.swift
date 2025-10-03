@@ -17,6 +17,35 @@ struct BookmarkCommonList: View, DynamicViewContent {
     }
 }
 
+struct BookmarkMovableList: View, DynamicViewContent {
+    let data: [Bookmark]
+
+    init(_ bookmarks: [Bookmark]) {
+        self.data = bookmarks
+    }
+
+    var body: some View {
+        BookmarkCommonList(data)
+            .onMove { indices, target in
+                var lastOrder = target == 0 ? Order.min : data[target - 1].order
+                for i in indices {
+                    data[i].order = lastOrder + 1
+                    lastOrder = data[i].order
+                }
+                for i in target..<data.count {
+                    if indices.contains(i) {
+                        continue
+                    }
+                    if data[i].order > lastOrder {
+                        break
+                    }
+                    data[i].order = lastOrder + 1
+                    lastOrder = data[i].order
+                }
+            }
+    }
+}
+
 struct BookmarkTrashList: View, DynamicViewContent {
     let data: [Bookmark]
 
@@ -35,12 +64,18 @@ struct BookmarkTrashList: View, DynamicViewContent {
 
 #Preview("Common", traits: .controls) {
     List {
-        BookmarkCommonList(Bookmark.examples)
+        BookmarkCommonList(Bookmark.examples())
+    }
+}
+
+#Preview("Movable", traits: .controls) {
+    List {
+        BookmarkMovableList(Bookmark.examplesRefreshed())
     }
 }
 
 #Preview("Trash", traits: .controls) {
     List {
-        BookmarkTrashList(Bookmark.examples)
+        BookmarkTrashList(Bookmark.examplesDeleted())
     }
 }

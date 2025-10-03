@@ -14,10 +14,10 @@ struct FolderRow: View {
 }
 
 #Preview {
-    // Trigger the init of bookmark examples
-    let _ = Bookmark.examples
-
-    List(Folder.examples) {
-        FolderRow($0)
+    List {
+        FolderRow(.exampleRoot())
+        FolderRow(.exampleRootWithBookmarks())
+        FolderRow(.exampleLeaf())
+        FolderRow(.exampleLeafWithBookmarks())
     }
 }

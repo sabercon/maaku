@@ -37,9 +37,9 @@ struct BookmarkDeletedSwipeActions: ViewModifier {
 #Preview(traits: .controls) {
     List {
         Text("Common")
-            .modifier(BookmarkCommonSwipeActions(for: Bookmark.example))
+            .modifier(BookmarkCommonSwipeActions(for: .example()))
 
         Text("Trash")
-            .modifier(BookmarkDeletedSwipeActions(for: Bookmark.example))
+            .modifier(BookmarkDeletedSwipeActions(for: .exampleDeleted()))
     }
 }

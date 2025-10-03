@@ -39,7 +39,7 @@ import SwiftData
         link: URL? = nil,
         name: String = "",
         note: String = "",
-        order: Int = .min,
+        order: Int = Order.min,
         createdAt: Foundation.Date = .now,
         updatedAt: Foundation.Date = .now,
         deletedAt: Date? = nil,
@@ -100,7 +100,7 @@ import SwiftData
     var pic: Data? {
         metadataImage ?? metadataIcon
     }
-    
+
     var isSoftDeleted: Bool {
         deletedAt != nil
     }

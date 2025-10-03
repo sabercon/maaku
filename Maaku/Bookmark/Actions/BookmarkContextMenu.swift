@@ -21,7 +21,7 @@ struct BookmarkCommonContextMenu: ViewModifier {
                 }
 
                 Link(destination: bookmark.url) {
-                    Label("Open In Browser", image: "safari")
+                    Label("Open In Browser", systemImage: "safari")
                 }
 
                 ShareLink(item: bookmark.url) {
@@ -59,8 +59,8 @@ struct BookmarkDeletedContextMenu: ViewModifier {
 
 #Preview(traits: .controls) {
     Text("Common")
-        .modifier(BookmarkCommonContextMenu(for: Bookmark.example))
+        .modifier(BookmarkCommonContextMenu(for: .example()))
 
     Text("Trash")
-        .modifier(BookmarkDeletedContextMenu(for: Bookmark.example))
+        .modifier(BookmarkDeletedContextMenu(for: .exampleDeleted()))
 }

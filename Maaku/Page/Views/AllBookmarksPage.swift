@@ -19,15 +19,12 @@ struct AllBookmarksPage: View {
                 noBookmarkPlaceholder
             }
         }
-        .navigationTitle("All Bookmarks")
+        .navigationTitle("All")
+        .navigationSubtitle(PageStats.bookmarkCount(bookmarks.count))
         .toolbar { bottomBar }
     }
 
     @ToolbarContentBuilder private var bottomBar: some ToolbarContent {
-        ToolbarItem(placement: .status) {
-            PageStats(bookmarkCount: bookmarks.count)
-        }
-
         ToolbarItemGroup(placement: .bottomBar) {
             Spacer()
             BookmarkAdd.Button()

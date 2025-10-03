@@ -5,7 +5,7 @@ struct DefaultSection: View {
         ExpandableSection("Default", storageKey: "ROOT:DEFAULT") {
             Label("All", systemImage: "bookmark")
                 .toNavigationLink(value: NavigationTarget.all)
-            
+
             Label("Unsorted", systemImage: "tray")
                 .toNavigationLink(value: NavigationTarget.unsorted)
 

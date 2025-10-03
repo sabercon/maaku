@@ -8,10 +8,11 @@ struct BookmarkMoveView: View {
     }
 
     var body: some View {
-        FolderSelectView(
-            canSelect: { $0 != bookmark.folder },
-            onSelect: { $0.append(bookmark) },
-        )
+        if bookmark.isSoftDeleted {
+            moveViewForDeleted
+        } else {
+            moveViewForCommon
+        }
     }
 
     private var moveViewForCommon: some View {
@@ -34,6 +35,6 @@ struct BookmarkMoveView: View {
 
 #Preview(traits: .sampleData) {
     NavigationStack {
-        BookmarkMoveView(Bookmark.example)
+        BookmarkMoveView(.example())
     }
 }

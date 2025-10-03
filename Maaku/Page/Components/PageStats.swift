@@ -1,50 +1,39 @@
 import SwiftUI
 
-struct PageStats: View {
-    private let bookmarkCount: Int
-    private let folderCount: Int
-
-    init(bookmarkCount: Int = 0, folderCount: Int = 0) {
-        self.bookmarkCount = bookmarkCount
-        self.folderCount = folderCount
-    }
-
-    var body: some View {
-        Group {
-            if folderCount == 0 {
-                bookmarkStats
-            } else {
-                Text("\(bookmarkStats) · \(folderStats)")
-            }
+enum PageStats {
+    static func count(bookmarks: Int, folders: Int) -> Text {
+        if folders == 0 {
+            bookmarkCount(bookmarks)
+        } else {
+            Text("\(bookmarkCount(bookmarks)) · \(folderCount(folders))")
         }
-        .font(.footnote)
     }
 
-    private var bookmarkStats: Text {
-        if bookmarkCount == 0 {
+    static func bookmarkCount(_ bookmarks: Int) -> Text {
+        if bookmarks == 0 {
             Text("No Bookmarks")
         } else {
-            Text("^[\(bookmarkCount) Bookmark](inflect: true)")
+            Text("^[\(bookmarks) Bookmark](inflect: true)")
         }
     }
 
-    private var folderStats: Text {
-        if folderCount == 0 {
+    static func folderCount(_ folders: Int) -> Text {
+        if folders == 0 {
             Text("No Folders")
         } else {
-            Text("^[\(folderCount) Folder](inflect: true)")
+            Text("^[\(folders) Folder](inflect: true)")
         }
     }
 }
 
 #Preview {
-    PageStats(bookmarkCount: 0, folderCount: 0)
-    PageStats(bookmarkCount: 0, folderCount: 1)
-    PageStats(bookmarkCount: 0, folderCount: 2)
-    PageStats(bookmarkCount: 1, folderCount: 0)
-    PageStats(bookmarkCount: 1, folderCount: 1)
-    PageStats(bookmarkCount: 1, folderCount: 2)
-    PageStats(bookmarkCount: 2, folderCount: 0)
-    PageStats(bookmarkCount: 2, folderCount: 1)
-    PageStats(bookmarkCount: 2, folderCount: 2)
+    PageStats.count(bookmarks: 0, folders: 0)
+    PageStats.count(bookmarks: 0, folders: 1)
+    PageStats.count(bookmarks: 0, folders: 2)
+    PageStats.count(bookmarks: 1, folders: 0)
+    PageStats.count(bookmarks: 1, folders: 1)
+    PageStats.count(bookmarks: 1, folders: 2)
+    PageStats.count(bookmarks: 2, folders: 0)
+    PageStats.count(bookmarks: 2, folders: 1)
+    PageStats.count(bookmarks: 2, folders: 2)
 }
