@@ -2,6 +2,8 @@ import SwiftUI
 
 enum AppInit {
     static func common() {
-        UITextField.appearance().clearButtonMode = .whileEditing
+        #if os(iOS)
+            UITextField.appearance().clearButtonMode = .whileEditing
+        #endif
     }
 }

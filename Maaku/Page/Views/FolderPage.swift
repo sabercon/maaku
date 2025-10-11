@@ -22,8 +22,7 @@ struct FolderPage: View {
         }
         .navigationTitle(folder.name)
         .navigationSubtitle(PageStats.bookmarkCount(folder.bookmarkCount))
-        .toolbar { topBar }
-        .toolbar { bottomBar }
+        .toolbar { actions }
     }
 
     @ViewBuilder private var fullList: some View {
@@ -40,24 +39,26 @@ struct FolderPage: View {
         .headerProminence(.increased)
     }
 
-    @ToolbarContentBuilder private var topBar: some ToolbarContent {
-        ToolbarItem(placement: .topBarTrailing) {
-            EditButton()
-        }
-
-        ToolbarItemGroup(placement: .topBarTrailing) {
-            Menu("Actions", systemImage: "ellipsis") {
-                FolderRename.Button(folder)
-                FolderMove.Button(folder)
-                FolderQuickAdd.Button(parent: folder)
+    @ToolbarContentBuilder private var actions: some ToolbarContent {
+        #if os(iOS)
+            ToolbarItemGroup(placement: .bottomBar) {
+                Spacer()
+                BookmarkAdd.Button(defaultFolder: folder)
             }
-        }
-    }
+        #endif
 
-    @ToolbarContentBuilder private var bottomBar: some ToolbarContent {
-        ToolbarItemGroup(placement: .bottomBar) {
-            Spacer()
-            BookmarkAdd.Button(defaultFolder: folder)
+        ToolbarItem(placement: .primaryAction) {
+            #if os(iOS)
+                EditButton()
+            #elseif os(macOS)
+                BookmarkAdd.Button(defaultFolder: folder)
+            #endif
+        }
+
+        ToolbarItemGroup(placement: .secondaryAction) {
+            FolderRename.Button(folder)
+            FolderMove.Button(folder)
+            FolderQuickAdd.Button(parent: folder)
         }
     }
 

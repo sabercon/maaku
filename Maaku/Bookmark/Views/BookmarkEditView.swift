@@ -35,12 +35,11 @@ struct BookmarkEditView: View {
 
             FolderSelector("Folder", selection: $newFolder)
         }
-        .listSectionSpacing(.compact)
+        .macOSForm()
+        .listSectionCompact()
         .navigationInlineTitle(bookmark == nil ? "New Bookmark" : "Edit Bookmark")
-        .toolbar {
-            ToolbarConfirmButton(disabled: !isURLValid) {
-                upsert()
-            }
+        .withConfirmButton(disabled: !isURLValid) {
+            upsert()
         }
     }
 

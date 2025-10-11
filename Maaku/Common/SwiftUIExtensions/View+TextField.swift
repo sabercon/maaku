@@ -25,12 +25,26 @@ struct DefaultFocusedModifier: ViewModifier {
 
 struct DefaultAllSelectedModifier: ViewModifier {
     func body(content: Content) -> some View {
-        content.onReceive(
-            NotificationCenter.default.publisher(for: UITextField.textDidBeginEditingNotification)
-        ) {
-            if let textField = $0.object as? UITextField {
-                textField.selectAll(nil)
+        #if os(iOS)
+            content.onReceive(
+                NotificationCenter.default.publisher(
+                    for: UITextField.textDidBeginEditingNotification)
+            ) {
+                if let textField = $0.object as? UITextField {
+                    textField.selectAll(nil)
+                }
             }
-        }
+        #elseif os(macOS)
+            content.onReceive(
+                NotificationCenter.default.publisher(
+                    for: NSTextField.textDidBeginEditingNotification)
+            ) { notification in
+                guard let textField = notification.object as? NSObject else { return }
+
+                if textField.responds(to: #selector(NSTextField.selectAll(_:))) {
+                    textField.perform(#selector(NSTextField.selectAll(_:)), with: nil)
+                }
+            }
+        #endif
     }
 }

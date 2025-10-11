@@ -31,9 +31,7 @@ extension View {
         @ViewBuilder content: @escaping (Item) -> Content,
     ) -> some View {
         navigationSheet(item: item, onDismiss: onDismiss) { item in
-            content(item).toolbar {
-                ToolbarCancelButton()
-            }
+            content(item).withCancelButton()
         }
     }
 
@@ -43,9 +41,7 @@ extension View {
         @ViewBuilder content: @escaping () -> Content,
     ) -> some View {
         navigationSheet(isPresented: isPresented, onDismiss: onDismiss) {
-            content().toolbar {
-                ToolbarCancelButton()
-            }
+            content().withCancelButton()
         }
     }
 }

@@ -13,24 +13,27 @@ struct HomePage: View {
         .listStyle(.sidebar)
         .headerProminence(.increased)
         .navigationTitle("Maaku")
-        .toolbar { topBar }
-        .toolbar { bottomBar }
+        .toolbar { actions }
     }
 
-    private var topBar: some ToolbarContent {
-        ToolbarItemGroup(placement: .topBarTrailing) {
-            SettingsModal.Button()
-        }
-    }
-
-    private var bottomBar: some ToolbarContent {
-        ToolbarItemGroup(placement: .bottomBar) {
-            FolderAdd.Button()
-            Spacer()
-            if windowHorizontalSizeClass != .regular {
-                BookmarkAdd.Button()
+    @ToolbarContentBuilder private var actions: some ToolbarContent {
+        #if os(iOS)
+            ToolbarItemGroup(placement: .primaryAction) {
+                SettingsModal.Button()
             }
-        }
+
+            ToolbarItemGroup(placement: .bottomBar) {
+                FolderAdd.Button()
+                Spacer()
+                if windowHorizontalSizeClass != .regular {
+                    BookmarkAdd.Button()
+                }
+            }
+        #elseif os(macOS)
+            ToolbarItemGroup(placement: .primaryAction) {
+                FolderAdd.Button()
+            }
+        #endif
     }
 }
 

@@ -30,6 +30,7 @@ struct BookmarkDetailView: View {
                 }
             }
         }
+        .macOSList()
         .navigationInlineTitle("Bookmark Detail")
     }
 
@@ -45,10 +46,12 @@ struct BookmarkDetailView: View {
                     .textSelection(.enabled)
             }
         }
+        .macOSListRow()
     }
 
     private func datetimeBlock(_ name: LocalizedStringKey, date: Date) -> some View {
         LabeledContent(name, value: date.formatted(date: .numeric, time: .shortened))
+            .macOSListRow()
     }
 
     private func title(_ name: LocalizedStringKey) -> some View {

@@ -8,6 +8,9 @@ struct ContentView: View {
     var body: some View {
         NavigationSplitView {
             HomePage()
+                #if os(macOS)
+                    .navigationSplitViewColumnWidth(min: 250, ideal: 250)
+                #endif
         } detail: {
             NavigationStack {
                 if let target = navigationStatus.target {

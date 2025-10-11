@@ -38,7 +38,7 @@ struct SettingsView: View {
 
     private var contact: some View {
         Section("Contact") {
-            SafariModal.Button(url: URL(string: "https://x.com/wenkaiyn")!) {
+            SafariModal.Button(destination: URL(string: "https://x.com/wenkaiyn")!) {
                 LabeledContent("Twitter", value: "wenkaiyn")
                     .textSelection(.enabled)
             }

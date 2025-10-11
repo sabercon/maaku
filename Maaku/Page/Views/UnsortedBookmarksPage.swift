@@ -20,20 +20,23 @@ struct UnsortedBookmarksPage: View {
         }
         .navigationTitle("Unsorted")
         .navigationSubtitle(PageStats.bookmarkCount(bookmarks.count))
-        .toolbar { topBar }
-        .toolbar { bottomBar }
+        .toolbar { actions }
     }
 
-    @ToolbarContentBuilder private var topBar: some ToolbarContent {
-        ToolbarItem(placement: .topBarTrailing) {
-            EditButton()
-        }
-    }
+    @ToolbarContentBuilder private var actions: some ToolbarContent {
+        #if os(iOS)
+            ToolbarItemGroup(placement: .bottomBar) {
+                Spacer()
+                BookmarkAdd.Button()
+            }
+        #endif
 
-    @ToolbarContentBuilder private var bottomBar: some ToolbarContent {
-        ToolbarItemGroup(placement: .bottomBar) {
-            Spacer()
-            BookmarkAdd.Button()
+        ToolbarItem(placement: .primaryAction) {
+            #if os(iOS)
+                EditButton()
+            #elseif os(macOS)
+                BookmarkAdd.Button()
+            #endif
         }
     }
 }

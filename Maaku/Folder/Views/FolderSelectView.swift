@@ -14,8 +14,7 @@ struct FolderSelectView: View {
 
     var body: some View {
         List {
-            FolderAdd.Button()
-                .foregroundStyle(.tint)
+            addButton()
 
             selectButton(nil)
 
@@ -23,31 +22,40 @@ struct FolderSelectView: View {
                 selectButton($0)
             }
         }
+        .macOSList()
         .navigationInlineTitle("Select a Folder")
         .setupModalControl(folderAdd)
     }
 
+    private func addButton() -> some View {
+        FolderAdd.Button()
+            .macOSListRow()
+            #if os(macOS)
+                .buttonStyle(.link)
+            #endif
+    }
+
     @ViewBuilder private func selectButton(_ folder: Folder?) -> some View {
-        let name = folder?.name ?? "None"
+        let name = folder == nil ? "None" : folder!.name
         let symbol = folder == nil ? "folder.badge.questionmark" : "folder"
-        let isSelectable = canSelect(folder)
 
         Button {
             onSelect(folder)
             dismiss()
         } label: {
-            if isSelectable {
-                Label {
-                    Text(name).foregroundStyle(Color.primary)
-                } icon: {
-                    Image(systemName: symbol).foregroundStyle(.tint)
+            #if os(iOS)
+                HStack {
+                    Label(name, systemImage: symbol)
+                    Spacer()
                 }
-            } else {
+                .contentShape(.rect)
+            #elseif os(macOS)
                 Label(name, systemImage: symbol)
-                    .foregroundStyle(.tertiary)
-            }
+            #endif
         }
-        .disabled(!isSelectable)
+        .disabled(!canSelect(folder))
+        .buttonStyle(.plain)
+        .macOSListRow()
     }
 }
 
@@ -68,12 +76,26 @@ struct FolderSelector: View {
     }
 
     var body: some View {
-        LabeledContent(titleKey, value: selection?.name ?? "")
-            .toNavigationLink {
-                FolderSelectView(canSelect: canSelect) {
-                    selection = $0
+        #if os(iOS)
+            LabeledContent(titleKey, value: selection?.name ?? "")
+                .toNavigationLink {
+                    FolderSelectView(canSelect: canSelect) {
+                        selection = $0
+                    }
                 }
+        #elseif os(macOS)
+            let name = selection == nil ? "None" : selection!.name
+            let symbol = selection == nil ? "folder.badge.questionmark" : "folder"
+
+            LabeledContent(titleKey) {
+                Label(name, systemImage: symbol)
+                    .toNavigationLink {
+                        FolderSelectView(canSelect: canSelect) {
+                            selection = $0
+                        }
+                    }
             }
+        #endif
     }
 }
 

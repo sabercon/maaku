@@ -9,11 +9,19 @@ struct BookmarkCommonContextMenu: ViewModifier {
 
     func body(content: Content) -> some View {
         content.contextMenu {
-            ControlGroup {
-                BookmarkEdit.Button(bookmark)
-                BookmarkMove.Button(bookmark)
-                BookmarkDelete.SoftButton(bookmark)
-            }
+            #if os(iOS)
+                ControlGroup {
+                    BookmarkEdit.Button(bookmark)
+                    BookmarkMove.Button(bookmark)
+                    BookmarkDelete.SoftButton(bookmark)
+                }
+            #elseif os(macOS)
+                Section {
+                    BookmarkEdit.Button(bookmark)
+                    BookmarkMove.Button(bookmark)
+                    BookmarkDelete.SoftButton(bookmark)
+                }
+            #endif
 
             Section {
                 Button("Copy Link", systemImage: "document.on.document") {

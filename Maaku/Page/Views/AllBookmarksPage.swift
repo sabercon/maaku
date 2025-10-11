@@ -21,14 +21,20 @@ struct AllBookmarksPage: View {
         }
         .navigationTitle("All")
         .navigationSubtitle(PageStats.bookmarkCount(bookmarks.count))
-        .toolbar { bottomBar }
+        .toolbar { actions }
     }
 
-    @ToolbarContentBuilder private var bottomBar: some ToolbarContent {
-        ToolbarItemGroup(placement: .bottomBar) {
-            Spacer()
-            BookmarkAdd.Button()
-        }
+    @ToolbarContentBuilder private var actions: some ToolbarContent {
+        #if os(iOS)
+            ToolbarItemGroup(placement: .bottomBar) {
+                Spacer()
+                BookmarkAdd.Button()
+            }
+        #elseif os(macOS)
+            ToolbarItemGroup(placement: .primaryAction) {
+                BookmarkAdd.Button()
+            }
+        #endif
     }
 }
 

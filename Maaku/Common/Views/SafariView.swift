@@ -1,6 +1,7 @@
+import SwiftUI
+
 #if os(iOS)
     import SafariServices
-    import SwiftUI
 
     struct SafariView: View {
         private let url: URL
@@ -39,14 +40,14 @@
         }
 
         struct Button<Label: View>: View {
-            let url: URL
+            let destination: URL
             @ViewBuilder let label: Label
 
             @Environment(SafariModal.self) private var control
 
             var body: some View {
                 SwiftUI.Button {
-                    control.open(url: url)
+                    control.open(url: destination)
                 } label: {
                     label
                 }
@@ -67,11 +68,24 @@
             }
         }
     }
+#elseif os(macOS)
+    class SafariModal: EmptyModalControl {
+        struct Button<Label: View>: View {
+            let destination: URL
+            @ViewBuilder let label: Label
 
-    #Preview {
-        SafariModal.Button(url: URL(string: "https://github.com")!) {
-            Text("Open Github")
+            var body: some View {
+                Link(destination: destination) {
+                    label
+                }
+            }
         }
-        .setupModalControl(SafariModal())
     }
 #endif
+
+#Preview {
+    SafariModal.Button(destination: URL(string: "https://github.com")!) {
+        Text("Open Github")
+    }
+    .setupModalControl(SafariModal())
+}

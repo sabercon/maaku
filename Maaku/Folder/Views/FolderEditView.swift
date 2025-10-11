@@ -27,12 +27,11 @@ struct FolderEditView: View {
                 folder == nil || $0.canAppend(folder!)
             }
         }
-        .listSectionSpacing(.compact)
+        .macOSForm()
+        .listSectionCompact()
         .navigationInlineTitle(folder == nil ? "New Folder" : "Edit Folder")
-        .toolbar {
-            ToolbarConfirmButton(disabled: newName.isEmpty) {
-                upsert()
-            }
+        .withConfirmButton(disabled: newName.isEmpty) {
+            upsert()
         }
     }
 
