@@ -13,7 +13,7 @@ struct AllBookmarksPage: View {
         Group {
             if !bookmarks.isEmpty {
                 List {
-                    BookmarkCommonList(bookmarks)
+                    BookmarkList(bookmarks)
                 }
             } else {
                 noBookmarkPlaceholder

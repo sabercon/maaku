@@ -13,7 +13,7 @@ struct DeletedBookmarksPage: View {
         Group {
             if !bookmarks.isEmpty {
                 List {
-                    BookmarkTrashList(bookmarks)
+                    BookmarkList(bookmarks)
                 }
             } else {
                 noBookmarkPlaceholder

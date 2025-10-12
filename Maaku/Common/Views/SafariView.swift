@@ -40,10 +40,15 @@ import SwiftUI
         }
 
         struct Button<Label: View>: View {
-            let destination: URL
-            @ViewBuilder let label: Label
+            private let destination: URL
+            private let label: Label
 
             @Environment(SafariModal.self) private var control
+
+            init(destination: URL, @ViewBuilder label: () -> Label) {
+                self.destination = destination
+                self.label = label()
+            }
 
             var body: some View {
                 SwiftUI.Button {
@@ -71,8 +76,13 @@ import SwiftUI
 #elseif os(macOS)
     class SafariModal: EmptyModalControl {
         struct Button<Label: View>: View {
-            let destination: URL
-            @ViewBuilder let label: Label
+            private let destination: URL
+            private let label: Label
+
+            init(destination: URL, @ViewBuilder label: () -> Label) {
+                self.destination = destination
+                self.label = label()
+            }
 
             var body: some View {
                 Link(destination: destination) {

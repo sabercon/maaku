@@ -1,6 +1,6 @@
 import SwiftUI
 
-struct BookmarkCommonList: View, DynamicViewContent {
+struct BookmarkList: View, DynamicViewContent {
     let data: [Bookmark]
 
     init(_ bookmarks: [Bookmark]) {
@@ -9,11 +9,16 @@ struct BookmarkCommonList: View, DynamicViewContent {
 
     var body: some View {
         ForEach(data) {
-            BookmarkRow($0)
-                .modifier(BookmarkTriggerAction(for: $0))
-                .modifier(BookmarkCommonContextMenu(for: $0))
-                .modifier(BookmarkCommonSwipeActions(for: $0))
+            row($0)
         }
+    }
+
+    private func row(_ bookmark: Bookmark) -> some View {
+        BookmarkOpen.Button(bookmark) {
+            BookmarkRow($0)
+        }
+        .contextMenu { BookmarkActions.menu(bookmark) }
+        .swipeActions { BookmarkActions.basicColored(bookmark) }
     }
 }
 
@@ -25,7 +30,7 @@ struct BookmarkMovableList: View, DynamicViewContent {
     }
 
     var body: some View {
-        BookmarkCommonList(data)
+        BookmarkList(data)
             .onMove { indices, target in
                 var lastOrder = target == 0 ? Order.min : data[target - 1].order
                 for i in indices {
@@ -46,37 +51,20 @@ struct BookmarkMovableList: View, DynamicViewContent {
     }
 }
 
-struct BookmarkTrashList: View, DynamicViewContent {
-    let data: [Bookmark]
-
-    init(_ bookmarks: [Bookmark]) {
-        self.data = bookmarks
-    }
-
-    var body: some View {
-        ForEach(data) {
-            BookmarkRow($0)
-                .modifier(BookmarkTriggerAction(for: $0))
-                .modifier(BookmarkDeletedContextMenu(for: $0))
-                .modifier(BookmarkDeletedSwipeActions(for: $0))
-        }
+#Preview(traits: .controls) {
+    List {
+        BookmarkList(Bookmark.examples())
     }
 }
 
-#Preview("Common", traits: .controls) {
+#Preview("Deleted", traits: .controls) {
     List {
-        BookmarkCommonList(Bookmark.examples())
+        BookmarkList(Bookmark.examplesDeleted())
     }
 }
 
 #Preview("Movable", traits: .controls) {
     List {
         BookmarkMovableList(Bookmark.examplesRefreshed())
-    }
-}
-
-#Preview("Trash", traits: .controls) {
-    List {
-        BookmarkTrashList(Bookmark.examplesDeleted())
     }
 }

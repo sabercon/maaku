@@ -1,6 +1,6 @@
 import SwiftUI
 
-@Observable class BookmarkDelete {
+enum BookmarkDelete {
     struct SoftButton: View {
         private let bookmark: Bookmark
 

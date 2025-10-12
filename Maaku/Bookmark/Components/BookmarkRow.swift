@@ -9,7 +9,10 @@ struct BookmarkRow: View {
 
     var body: some View {
         HStack {
-            BookmarkAvatar(bookmark)
+            image
+                .frame(width: 80, height: 80)
+                .clipRect()
+
             VStack(alignment: .leading) {
                 header
                 content
@@ -18,6 +21,17 @@ struct BookmarkRow: View {
         #if os(macOS)
             .padding(8)
         #endif
+    }
+
+    @ViewBuilder private var image: some View {
+        if let data = bookmark.pic, let image = Image(data: data) {
+            image.resizedToFill()
+        } else {
+            Image(systemName: "photo.badge.exclamationmark")
+                .resizedToFit()
+                .padding()
+                .foregroundStyle(.tint)
+        }
     }
 
     private var header: some View {
