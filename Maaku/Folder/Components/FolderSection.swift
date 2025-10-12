@@ -8,15 +8,24 @@ struct FolderSection: View {
     }
 
     var body: some View {
-        let key = root?.key ?? "ROOT"
-
-        ExpandableSection("Folders", storageKey: "\(key):FOLDERS") {
-            FolderGroup(root: root) { folder in
-                FolderRow(folder)
-                    .modifier(FolderNavigationAction(for: folder))
-                    .modifier(FolderContextMenu(for: folder))
+        ExpandableSection("Folders", storageKey: storageKey) {
+            FolderGroup(root: root) {
+                row($0)
             }
         }
+    }
+
+    private var storageKey: String {
+        let key = root?.key ?? "ROOT"
+
+        return "\(key):FOLDERS"
+    }
+
+    private func row(_ folder: Folder) -> some View {
+        FolderNavigate.Link(folder) {
+            FolderRow($0)
+        }
+        .contextMenu { FolderActions.menu(folder) }
     }
 }
 

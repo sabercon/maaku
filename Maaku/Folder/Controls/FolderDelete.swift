@@ -36,7 +36,7 @@ import SwiftUI
 
         func body(content: Content) -> some View {
             content.cancellableAlert("Delete Folder?", item: $control.folderDeleted) { folder in
-                SwiftUI.Button(role: .destructive) {
+                DeleteButton {
                     handleDelete(folder: folder, navigationStatus: navigationStatus)
                 }
             } message: { _ in
