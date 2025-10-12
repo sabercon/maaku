@@ -15,6 +15,9 @@ struct BookmarkRow: View {
                 content
             }
         }
+        #if os(macOS)
+            .padding(8)
+        #endif
     }
 
     private var header: some View {

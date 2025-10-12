@@ -13,6 +13,7 @@ struct BookmarkTriggerAction: ViewModifier {
                 .contentShape(.buttonBorder)
         }
         .buttonStyle(.plain)
+        .onHoverHighlighted()
     }
 }
 

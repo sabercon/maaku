@@ -56,6 +56,7 @@ struct BookmarkTrashList: View, DynamicViewContent {
     var body: some View {
         ForEach(data) {
             BookmarkRow($0)
+                .modifier(BookmarkTriggerAction(for: $0))
                 .modifier(BookmarkDeletedContextMenu(for: $0))
                 .modifier(BookmarkDeletedSwipeActions(for: $0))
         }
