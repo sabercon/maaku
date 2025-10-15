@@ -15,10 +15,13 @@ import SwiftUI
         }
 
         var body: some View {
-            RenameButton().renameAction {
-                control.newName = folder.name
-                control.folderRenamed = folder
-            }
+            RenameButton()
+                #if os(iOS)
+                    .renameAction {
+                        control.newName = folder.name
+                        control.folderRenamed = folder
+                    }
+                #endif
         }
     }
 
