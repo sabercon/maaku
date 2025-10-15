@@ -3,6 +3,7 @@ import SwiftUI
 struct FolderSection: View {
     private let root: Folder?
 
+    @State private var folderHovered: Folder?
     @State private var folderRenamed: Folder?
     @FocusState private var folderFocused: Folder?
 
@@ -25,15 +26,17 @@ struct FolderSection: View {
     }
 
     private func row(_ folder: Folder) -> some View {
-        FolderNavigate.Link(folder) {
+        let isEdited = folderHovered == folder
+
+        return FolderNavigate.Link(folder) {
             if folderRenamed == folder {
-                FolderRow($0, isRenamed: true)
+                FolderRow($0, isRenamed: true, isEdited: isEdited)
                     .focused($folderFocused, equals: folder)
                     .onChange(of: folderFocused) { _, newValue in
                         if newValue != folder && folderRenamed == folder { folderRenamed = nil }
                     }
             } else {
-                FolderRow($0)
+                FolderRow($0, isEdited: isEdited)
             }
         }
         .contextMenu { FolderActions.menu(folder) }
@@ -41,6 +44,13 @@ struct FolderSection: View {
             folderRenamed = folder
             Task {
                 folderFocused = folder
+            }
+        }
+        .onHover {
+            if $0 {
+                folderHovered = folder
+            } else if folderHovered == folder {
+                folderHovered = nil
             }
         }
     }

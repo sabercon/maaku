@@ -17,13 +17,15 @@ struct FolderRow: View {
 
     var body: some View {
         Label {
-            title
-            Spacer()
-            actionButton
+            HStack {
+                title
+                Spacer()
+                actionButton
+                badge
+            }
         } icon: {
             Image(systemName: "folder")
         }
-        .badge(folder.bookmarkCount)
     }
 
     @ViewBuilder private var title: some View {
@@ -38,10 +40,19 @@ struct FolderRow: View {
 
     @ViewBuilder private var actionButton: some View {
         if isEdited {
-            Button("Menu", systemImage: "ellipsis.circle") {
-
+            Menu("Actions", systemImage: "ellipsis.circle") {
+                FolderActions.menu(folder)
+                    .labelStyle(.automatic)
             }
+            .menuStyle(.borderlessButton)
+            .menuIndicator(.hidden)
+            .labelStyle(.iconOnly)
         }
+    }
+
+    @ViewBuilder private var badge: some View {
+        Text("\(folder.bookmarkCount)")
+            .foregroundStyle(.secondary)
     }
 
     private func rename() {
