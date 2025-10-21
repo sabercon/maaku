@@ -8,34 +8,26 @@ struct UnsortedBookmarksPage: View {
     )
     private var bookmarks: [Bookmark]
 
+    @State private var selected: Set<PersistentIdentifier> = []
+
     var body: some View {
         Group {
             if !bookmarks.isEmpty {
-                List {
+                List(selection: $selected) {
                     BookmarkMovableList(bookmarks)
                 }
             } else {
                 noBookmarkPlaceholder
             }
         }
-        .navigationTitle("Unsorted")
+        .navigationTitle(selected.isEmpty ? "Unsorted" : "\(selected.count) Selected")
         .navigationSubtitle(PageStats.bookmarkCount(bookmarks.count))
-        .toolbar { actions }
-    }
-
-    @ToolbarContentBuilder private var actions: some ToolbarContent {
-        #if os(iOS)
-            ToolbarItemGroup(placement: .bottomBar) {
-                Spacer()
-                BookmarkAdd.Button()
-            }
-        #endif
-
-        ToolbarItem(placement: .primaryAction) {
+        .navigationBarBackButtonHiddenOnEditing()
+        .toolbar {
+            PageToolbar.addActions(canAddFolder: false)
             #if os(iOS)
-                EditButton()
-            #elseif os(macOS)
-                BookmarkAdd.Button()
+                PageToolbar.edit
+                PageToolbar.MultiBookmarkActions(bookmarks, selected: selected)
             #endif
         }
     }

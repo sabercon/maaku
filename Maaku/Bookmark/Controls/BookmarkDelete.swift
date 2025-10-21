@@ -1,36 +1,55 @@
 import SwiftUI
 
 enum BookmarkDelete {
-    struct SoftButton: View {
-        private let bookmark: Bookmark
+    struct Button: View {
+        private let bookmarks: [Bookmark]
+        private let isEditingAll: Bool
+        private let requiresConfirm: Bool
+
+        @State private var isShowingDialog = false
 
         init(_ bookmark: Bookmark) {
-            self.bookmark = bookmark
+            self.init([bookmark])
+        }
+
+        init(_ bookmarks: [Bookmark], isEditingAll: Bool = false, requiresConfirm: Bool = false) {
+            self.bookmarks = bookmarks
+            self.isEditingAll = isEditingAll
+            self.requiresConfirm = requiresConfirm
         }
 
         var body: some View {
-            DeleteButton {
-                bookmark.softDelete()
+            let title: LocalizedStringKey = isEditingAll ? "Delete All" : "Delete"
+
+            if requiresConfirm {
+                DeleteButton(title) { isShowingDialog = true }
+                    .confirmationDialog(
+                        "These bookmarks will be deleted. This action cannot be undone.",
+                        isPresented: $isShowingDialog,
+                        titleVisibility: .visible,
+                    ) {
+                        DeleteButton("Delete ^[\(bookmarks.count) Bookmark](inflect: true)") {
+                            delete()
+                        }
+                    }
+            } else {
+                DeleteButton(title, action: delete)
             }
         }
-    }
 
-    struct HardButton: View {
-        private let bookmark: Bookmark
-
-        init(_ bookmark: Bookmark) {
-            self.bookmark = bookmark
-        }
-
-        var body: some View {
-            DeleteButton {
-                bookmark.hardDelete()
+        private func delete() {
+            for bookmark in bookmarks.reversed() {
+                if bookmark.isSoftDeleted {
+                    bookmark.hardDelete()
+                } else {
+                    bookmark.softDelete()
+                }
             }
         }
     }
 }
 
 #Preview {
-    BookmarkDelete.SoftButton(.example())
-    BookmarkDelete.HardButton(.exampleDeleted())
+    BookmarkDelete.Button(.example())
+    BookmarkDelete.Button([.exampleDeleted()], isEditingAll: true, requiresConfirm: true)
 }

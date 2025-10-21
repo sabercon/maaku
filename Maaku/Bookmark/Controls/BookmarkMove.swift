@@ -1,20 +1,30 @@
 import SwiftUI
 
 @Observable class BookmarkMove: ModalControl {
-    private var bookmarkMoved: Bookmark?
+    private var isPresented = false
+    private var bookmarksMoved: [Bookmark]?
 
     struct Button: View {
-        private let bookmark: Bookmark
+        private let bookmarks: [Bookmark]
+        private let isEditingAll: Bool
 
         @Environment(BookmarkMove.self) private var control
 
         init(_ bookmark: Bookmark) {
-            self.bookmark = bookmark
+            self.init([bookmark])
+        }
+
+        init(_ bookmarks: [Bookmark], isEditingAll: Bool = false) {
+            self.bookmarks = bookmarks
+            self.isEditingAll = isEditingAll
         }
 
         var body: some View {
-            SwiftUI.Button("Move", systemImage: "folder") {
-                control.bookmarkMoved = bookmark
+            let title: LocalizedStringKey = isEditingAll ? "Move All" : "Move"
+
+            SwiftUI.Button(title, systemImage: "folder") {
+                control.bookmarksMoved = bookmarks
+                control.isPresented = true
             }
         }
     }
@@ -27,8 +37,8 @@ import SwiftUI
         @Bindable var control: BookmarkMove
 
         func body(content: Content) -> some View {
-            content.cancellableSheet(item: $control.bookmarkMoved) {
-                BookmarkMoveView($0)
+            content.cancellableSheet(isPresented: $control.isPresented) {
+                BookmarkMoveView(control.bookmarksMoved ?? [])
             }
         }
     }

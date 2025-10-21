@@ -31,6 +31,10 @@ extension Folder {
         (self as Folder?).append(bookmark)
     }
 
+    func append(_ bookmarks: [Bookmark]) {
+        (self as Folder?).append(bookmarks)
+    }
+
     static func childrenPredicate(parent: Folder?) -> Predicate<Folder> {
         let parentID = parent?.persistentModelID
 
@@ -61,14 +65,24 @@ nonisolated extension Folder? {
     }
 
     func append(_ bookmark: Bookmark) {
-        if self == bookmark.folder {
-            return
+        append([bookmark])
+    }
+
+    func append(_ bookmarks: [Bookmark]) {
+        var nextOrder = Order.min
+
+        for bookmark in bookmarks {
+            if self == bookmark.folder {
+                continue
+            }
+
+            bookmark.folder?.remove(bookmark)
+            self?.bookmarks.append(bookmark)
+
+            bookmark.folder = self
+            bookmark.order = nextOrder
+
+            nextOrder += 1
         }
-
-        bookmark.folder?.remove(bookmark)
-        self?.bookmarks.append(bookmark)
-
-        bookmark.folder = self
-        bookmark.order = Order.min
     }
 }

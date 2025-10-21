@@ -7,33 +7,37 @@ struct HomePage: View {
 
     var body: some View {
         List(selection: Bindable(navigationStatus).target) {
-            DefaultSection()
+            defaultSection
             FolderSection()
         }
         .listStyle(.sidebar)
         .headerProminence(.increased)
         .navigationTitle("Maaku")
-        .toolbar { actions }
+        .toolbar {
+            #if os(iOS)
+                let canAddBookmark = windowHorizontalSizeClass != .regular
+            #elseif os(macOS)
+                let canAddBookmark = false
+            #endif
+            PageToolbar.addActions(canAddBookmark: canAddBookmark)
+
+            #if os(iOS)
+                PageToolbar.settings
+            #endif
+        }
     }
 
-    @ToolbarContentBuilder private var actions: some ToolbarContent {
-        #if os(iOS)
-            ToolbarItemGroup(placement: .primaryAction) {
-                SettingsModal.Button()
-            }
+    private var defaultSection: some View {
+        ExpandableSection("Default", storageKey: "ROOT:DEFAULT") {
+            Label("All", systemImage: "bookmark")
+                .toNavigationLink(value: NavigationTarget.all)
 
-            ToolbarItemGroup(placement: .bottomBar) {
-                FolderAdd.Button()
-                Spacer()
-                if windowHorizontalSizeClass != .regular {
-                    BookmarkAdd.Button()
-                }
-            }
-        #elseif os(macOS)
-            ToolbarItemGroup(placement: .primaryAction) {
-                FolderAdd.Button()
-            }
-        #endif
+            Label("Unsorted", systemImage: "tray")
+                .toNavigationLink(value: NavigationTarget.unsorted)
+
+            Label("Recently Deleted", systemImage: "trash")
+                .toNavigationLink(value: NavigationTarget.deleted)
+        }
     }
 }
 

@@ -9,3 +9,15 @@ nonisolated extension RangeReplaceableCollection where Element: Equatable {
         return true
     }
 }
+
+nonisolated extension RangeReplaceableCollection where Element: Identifiable {
+    func filter(ids: Set<Element.ID>) -> Self {
+        filter { ids.contains($0.id) }
+    }
+}
+
+nonisolated extension Sequence where Element: Identifiable {
+    func first(id: Element.ID) -> Element? {
+        first { $0.id == id }
+    }
+}

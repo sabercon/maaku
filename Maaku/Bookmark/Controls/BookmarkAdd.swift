@@ -2,7 +2,6 @@ import SwiftUI
 
 @Observable class BookmarkAdd: ModalControl {
     private var isPresented = false
-
     private var defaultFolderAddedTo: Folder?
 
     struct Button: View {

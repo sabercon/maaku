@@ -2,7 +2,6 @@ import SwiftUI
 
 @Observable class FolderRename: ModalControl {
     private var folderRenamed: Folder?
-
     private var newName = ""
 
     struct Button: View {

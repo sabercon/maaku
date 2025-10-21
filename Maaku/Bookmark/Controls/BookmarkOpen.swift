@@ -5,17 +5,23 @@ enum BookmarkOpen {
         private let bookmark: Bookmark
         private let label: Label
 
+        @IsEditing private var isEditing
+
         init(_ bookmark: Bookmark, @ViewBuilder label: (Bookmark) -> Label) {
             self.bookmark = bookmark
             self.label = label(bookmark)
         }
 
         var body: some View {
-            SafariModal.Button(destination: bookmark.url) {
-                label.contentShape(.buttonBorder)
+            if isEditing {
+                label
+            } else {
+                SafariModal.Button(destination: bookmark.url) {
+                    label.contentShape(.buttonBorder)
+                }
+                .buttonStyle(.plain)
+                .onHoverHighlighted()
             }
-            .buttonStyle(.plain)
-            .onHoverHighlighted()
         }
     }
 }

@@ -2,7 +2,6 @@ import SwiftUI
 
 @Observable class FolderAdd: ModalControl {
     private var isPresented = false
-
     private var defaultParentAddedTo: Folder?
 
     struct Button: View {

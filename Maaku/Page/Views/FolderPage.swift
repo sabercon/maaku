@@ -4,6 +4,8 @@ import SwiftUI
 struct FolderPage: View {
     private let folder: Folder
 
+    @State private var selected: Set<PersistentIdentifier> = []
+
     @Environment(\.windowHorizontalSizeClass) private var windowHorizontalSizeClass
 
     init(_ folder: Folder) {
@@ -15,19 +17,35 @@ struct FolderPage: View {
             if isSubFoldersShowing {
                 fullList
             } else if isBookmarksShowing {
-                List { BookmarkMovableList(folder.sortedBookmarks) }
+                List(selection: $selected) {
+                    BookmarkMovableList(folder.sortedBookmarks)
+                }
             } else {
                 noBookmarkPlaceholder
             }
         }
-        .navigationTitle(folder.name)
-        .navigationSubtitle(PageStats.bookmarkCount(folder.bookmarkCount))
-        .toolbar { actions }
+        .navigationTitle(selected.isEmpty ? folder.name : "\(selected.count) Selected")
+        .navigationSubtitle(
+            PageStats.count(
+                bookmarks: folder.bookmarkCount,
+                folders: isSubFoldersShowing ? folder.descendentCount : 0,
+            )
+        )
+        .navigationBarBackButtonHiddenOnEditing()
+        .toolbar {
+            PageToolbar.addActions(canAddFolder: false)
+            #if os(iOS)
+                PageToolbar.edit
+                PageToolbar.folderActions(folder)
+                PageToolbar.MultiBookmarkActions(folder.sortedBookmarks, selected: selected)
+            #endif
+        }
     }
 
     @ViewBuilder private var fullList: some View {
-        List {
+        List(selection: $selected) {
             FolderSection(root: folder)
+                .selectionDisabled()
 
             if isBookmarksShowing {
                 Section("Bookmarks") {
@@ -37,29 +55,6 @@ struct FolderPage: View {
         }
         .listStyle(.sidebar)
         .headerProminence(.increased)
-    }
-
-    @ToolbarContentBuilder private var actions: some ToolbarContent {
-        #if os(iOS)
-            ToolbarItemGroup(placement: .bottomBar) {
-                Spacer()
-                BookmarkAdd.Button(defaultFolder: folder)
-            }
-        #endif
-
-        ToolbarItem(placement: .primaryAction) {
-            #if os(iOS)
-                EditButton()
-            #elseif os(macOS)
-                BookmarkAdd.Button(defaultFolder: folder)
-            #endif
-        }
-
-        ToolbarItemGroup(placement: .secondaryAction) {
-            FolderRename.Button(folder)
-            FolderMove.Button(folder)
-            FolderQuickAdd.Button(parent: folder)
-        }
     }
 
     private var isSubFoldersShowing: Bool {

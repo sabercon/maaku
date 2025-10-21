@@ -4,11 +4,11 @@ enum BookmarkActions {
     @ViewBuilder static func basic(_ bookmark: Bookmark) -> some View {
         if bookmark.isSoftDeleted {
             BookmarkMove.Button(bookmark)
-            BookmarkDelete.HardButton(bookmark)
+            BookmarkDelete.Button(bookmark)
         } else {
             BookmarkEdit.Button(bookmark)
             BookmarkMove.Button(bookmark)
-            BookmarkDelete.SoftButton(bookmark)
+            BookmarkDelete.Button(bookmark)
         }
     }
 
@@ -36,11 +36,11 @@ enum BookmarkActions {
 
     @ViewBuilder static func basicColored(_ bookmark: Bookmark) -> some View {
         if bookmark.isSoftDeleted {
-            BookmarkDelete.HardButton(bookmark)
+            BookmarkDelete.Button(bookmark)
             BookmarkMove.Button(bookmark)
                 .tint(.indigo)
         } else {
-            BookmarkDelete.SoftButton(bookmark)
+            BookmarkDelete.Button(bookmark)
             BookmarkMove.Button(bookmark)
                 .tint(.indigo)
             BookmarkEdit.Button(bookmark)

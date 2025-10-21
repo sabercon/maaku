@@ -3,9 +3,7 @@ import SwiftUI
 
 @Observable class FolderQuickAdd: ModalControl {
     private var isPresented = false
-
     private var parentAddedTo: Folder?
-
     private var newFolderName = ""
 
     struct Button: View {

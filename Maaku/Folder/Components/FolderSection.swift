@@ -7,6 +7,8 @@ struct FolderSection: View {
     @State private var folderRenamed: Folder?
     @FocusState private var folderFocused: Folder?
 
+    @IsEditing private var isEditing
+
     init(root: Folder? = nil) {
         self.root = root
     }
@@ -26,7 +28,7 @@ struct FolderSection: View {
     }
 
     private func row(_ folder: Folder) -> some View {
-        let isEdited = folderHovered == folder
+        let isEdited = isEditing || folderHovered == folder
 
         return FolderNavigate.Link(folder) {
             if folderRenamed == folder {

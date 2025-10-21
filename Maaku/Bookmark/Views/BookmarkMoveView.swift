@@ -1,35 +1,29 @@
 import SwiftUI
 
 struct BookmarkMoveView: View {
-    private let bookmark: Bookmark
+    private let bookmarks: [Bookmark]
 
     init(_ bookmark: Bookmark) {
-        self.bookmark = bookmark
+        self.init([bookmark])
+    }
+
+    init(_ bookmarks: [Bookmark]) {
+        self.bookmarks = bookmarks
     }
 
     var body: some View {
-        if bookmark.isSoftDeleted {
-            moveViewForDeleted
-        } else {
-            moveViewForCommon
-        }
+        FolderSelectView(canSelect: canSelect, onSelect: onSelect)
     }
 
-    private var moveViewForCommon: some View {
-        FolderSelectView(
-            canSelect: { $0 != bookmark.folder },
-            onSelect: { $0.append(bookmark) },
-        )
+    private func canSelect(_ folder: Folder?) -> Bool {
+        bookmarks.allSatisfy { $0.isSoftDeleted || $0.folder != folder }
     }
 
-    private var moveViewForDeleted: some View {
-        FolderSelectView(
-            canSelect: { _ in true },
-            onSelect: {
-                bookmark.deletedAt = nil
-                $0.append(bookmark)
-            },
-        )
+    private func onSelect(_ folder: Folder?) {
+        bookmarks
+            .filter { $0.isSoftDeleted }
+            .forEach { $0.deletedAt = nil }
+        folder.append(bookmarks)
     }
 }
 
