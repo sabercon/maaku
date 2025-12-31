@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		EA2EF49E2F051C5C008417BB /* Maaku.svg in Resources */ = {isa = PBXBuildFile; fileRef = EA2EF49D2F051C5C008417BB /* Maaku.svg */; };
 		EA9AFE182E7EF37B0023D243 /* .swift-format in Resources */ = {isa = PBXBuildFile; fileRef = EA9AFE172E7EF36F0023D243 /* .swift-format */; };
 /* End PBXBuildFile section */
 
@@ -28,6 +29,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		EA2EF49D2F051C5C008417BB /* Maaku.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = Maaku.svg; sourceTree = "<group>"; };
 		EA9AFD292E7EF1570023D243 /* Maaku.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Maaku.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		EA9AFD382E7EF1590023D243 /* MaakuTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MaakuTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		EA9AFD422E7EF1590023D243 /* MaakuUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MaakuUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -98,6 +100,7 @@
 				EA9AFE1B2E7EF4BC0023D243 /* README.md */,
 				EA9AFE192E7EF4560023D243 /* .gitignore */,
 				EA9AFE172E7EF36F0023D243 /* .swift-format */,
+				EA2EF49D2F051C5C008417BB /* Maaku.svg */,
 				EA9AFD2B2E7EF1570023D243 /* Maaku */,
 				EA9AFD3B2E7EF1590023D243 /* MaakuTests */,
 				EA9AFD452E7EF1590023D243 /* MaakuUITests */,
@@ -236,6 +239,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				EA9AFE182E7EF37B0023D243 /* .swift-format in Resources */,
+				EA2EF49E2F051C5C008417BB /* Maaku.svg in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
