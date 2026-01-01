@@ -41,6 +41,15 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		EA2EF4A62F066338008417BB /* Exceptions for "Screenshots" folder in "Maaku" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				"iOS-folder.jpeg",
+				"iOS-homepage.jpeg",
+				"iOS-newbookmark.jpeg",
+			);
+			target = EA9AFD282E7EF1570023D243 /* Maaku */;
+		};
 		EA9AFE1E2E7EF7B00023D243 /* Exceptions for "Maaku" folder in "Maaku" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
@@ -51,6 +60,14 @@
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		EA2EF4A22F066305008417BB /* Screenshots */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				EA2EF4A62F066338008417BB /* Exceptions for "Screenshots" folder in "Maaku" target */,
+			);
+			path = Screenshots;
+			sourceTree = "<group>";
+		};
 		EA9AFD2B2E7EF1570023D243 /* Maaku */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
@@ -104,6 +121,7 @@
 				EA9AFE192E7EF4560023D243 /* .gitignore */,
 				EA9AFE172E7EF36F0023D243 /* .swift-format */,
 				EA2EF49D2F051C5C008417BB /* Maaku.svg */,
+				EA2EF4A22F066305008417BB /* Screenshots */,
 				EA9AFD2B2E7EF1570023D243 /* Maaku */,
 				EA9AFD3B2E7EF1590023D243 /* MaakuTests */,
 				EA9AFD452E7EF1590023D243 /* MaakuUITests */,
@@ -137,6 +155,7 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
+				EA2EF4A22F066305008417BB /* Screenshots */,
 				EA9AFD2B2E7EF1570023D243 /* Maaku */,
 			);
 			name = Maaku;
